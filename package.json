@@ -1,0 +1,30 @@
+{
+  "name": "affiliate-ops-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.18.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @affiliate-ops/api dev",
+    "dev:web": "pnpm --filter @affiliate-ops/web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @affiliate-ops/api prisma:generate",
+    "db:migrate": "pnpm --filter @affiliate-ops/api prisma:migrate",
+    "db:seed": "pnpm --filter @affiliate-ops/api prisma:seed"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@nestjs/core",
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "prisma",
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}
